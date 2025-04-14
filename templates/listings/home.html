@@ -1,0 +1,542 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE-edge">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="duke RICHARDS" />
+    <meta name="description" content="Welcome to the official CLOUDSTORM Real Estate Web. Our comprehensive system helps
+    you find the right home details efficiently and effectively,
+    so you can quickly connect and get the job done." />
+    <meta property="og:title" content="CLOUDSTORM Real Estate">
+    <meta property="og:description" content="Welcome to the official CLOUDSTORM Real Estate Web. Our comprehensive system helps
+    you find the right home details efficiently and effectively,
+    so you can quickly connect and get the job done.">
+    <meta property="og:site_name" content="CLOUDSTORM REAL ESTATE Solutions">
+    <meta property="og:url" content="https://www.realcloudstorm.com/">
+    <meta name="robots" content="index, follow">
+    <meta name="GOOGLEBOT" content="index, follow">
+    <title>CLOUDSTORM Real Estate</title>
+
+    <!--
+    - favicon
+    -->
+    <link rel="icon" href="{% static 'images/favicon_io/favicon.ico' %}" sizes="32x32"/>
+
+    <!--
+    - custom css link
+    -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+
+    <!-- =====jQuery ===== -->
+    <link rel="stylesheet" href="{% static 'jquery/css/nice-select.css' %}" />
+
+    <!--
+    - google font link
+    -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,700,1,200" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+      body {
+        background-image: url("{% static 'images/homewallpaper.webp' %}");
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+        height: 100%;
+        min-height: 4000px;
+        /* height: 3300px; */
+        padding-bottom: 60px; /* equal to the height of .navbartwo */
+      }
+
+      .navbartwo {      
+        position: fixed;
+        bottom: 0;
+        width: calc(100% - 40px);
+        margin-left: 20px;
+        margin-right: 20px;
+        height: 60px;
+        background: var(--magenta);
+        border: 1px solid hsla(0, 0%, 65%, 0.158);
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!--
+      - HEADER
+      -->
+    <header class="header" data-header>
+      <div class="container">
+        <a href="{% url 'listings:home' %}" class="logo">
+          <img
+            src="{% static 'images/stormcloud.png' %}"
+            alt="CLOUDSTORM Logo"
+            style="width: 30%";
+          />
+        </a>
+  
+        <button class="menu-toggle-btn" data-nav-toggle-btn>
+          <ion-icon name="menu-outline"></ion-icon>
+        </button>
+  
+        <nav class="navbar">
+          <h1 class="h1 hero-title"></h1>
+          <div class="header-actions">
+            <ul>
+              <li>
+                <a href="{% url 'dashboard' %}" class="navbar-link">
+                  <span><strong>User Dashboard</strong
+                  ></span><ion-icon name="open-outline"></ion-icon>
+                </a>
+              </li>
+            </ul>
+            
+            <div class="btn-group">
+              {% if user.is_authenticated %}
+                <a href="{% url 'logout' %}" class="">
+                  <button class="btn btn-primary">
+                    <span class="text">LOG OUT</span>
+                    <ion-icon name="log-in-outline"></ion-icon>
+                  </button>
+                </a>
+              {% else %}
+                <a href="{% url 'login' %}" class="">
+                  <button class="btn btn-primary">
+                    <span class="text">LOG IN</span>
+                    <ion-icon name="log-in-outline"></ion-icon>
+                  </button>
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <article>
+        {% block messages %}
+        {% if messages %}
+        <section class="about">
+          <ul class="messages">
+            {% for message in messages %}
+              <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+        {% endblock %}
+        <section class="search-content">
+          <div class="search-form-container">
+            <h1 class="h1 hero-title" style="text-align: center; display: flex; justify-content: center; align-items: center; gap: 10px;"><ion-icon name="arrow-down"></ion-icon><span>Begin your search here</span><ion-icon name="arrow-down"></ion-icon></h1>
+            <div class="search-container">
+              <form method="GET" action="{% url 'listings:search' %}">
+                <div class="inner-form">
+                  <div class="input-field second-wrap">
+                    <div class="input-select">
+                      <select class="select-field" name="category">
+                        <option value="" selected disabled>CATEGORY</option>
+                        <option value="FOR_SALE">For Sale</option>
+                        <option value="FOR_RENT">For Rent</option>
+                      </select>
+                    </div>
+                  </div>
+                  
+                  <div class="input-field first-wrap">
+                    <div class="relative">
+                      <input class="search-field" type="text" name="query" placeholder="Search by location or point of interest" required/>
+                      <button class="search-btn btn-primary" type="submit"><ion-icon name="search-sharp"></ion-icon></button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <div class="" style="display: flex; justify-content: space-between;">
+              <h2 class="h2" style="margin-top: 27px; color: var(--white);">Filters</h1>
+              <button onclick="resetSlider()" class="btn btn-outline" style="margin-top: 20px;">Reset Filter</button>
+            </div>
+
+            <div class="" style="display: flex; justify-content: space-between; margin-top: 20px;">
+              <input type="range" min="50000" max="1500000" value="50000" style="width: 20%;" id="myRange">
+
+              <select class="select-filter-field" name="sort" id="">
+                <option value="" selected disabled>Price</option>
+                <option value="highest">Price(High - Low)</option>
+                <option value="lowest">Price(Low - High)</option>
+              </select>
+
+              <select class="select-filter-field" name="location" id="">
+                <option value="" selected disabled>Location</option>
+                <option value="karen">Karen</option>
+                <option value="kileleshwa">Kileleshwa</option>
+                <option value="lavington">Lavington</option>
+              </select>
+
+              <select class="select-filter-field" name="rooms" id="">
+                <option value="" selected disabled>Bedrooms</option>
+                <option value="highest">6-4 Bedrooms</option>
+                <option value="lowest">3-1 Bedrooms</option>
+                <option value="lowest">Studio Apartments</option>
+              </select>
+            </div>
+          </div>          
+        </section>
+
+        <div id="navbar" class="navbartwo">
+          <h1 href="#section1" style="text-align: center; padding-top: 18px; color: var(--burgundy); gap: 10px; display: flex; justify-content: center; align-items: center;"><ion-icon name="arrow-down"></ion-icon><span>Welcome To The CloudStorm Real Estate Solutions</span><ion-icon name="arrow-down"></ion-icon></h1>
+
+          <section class="projects" id="projects" style="background-color: transparent; margin: 10px;">
+            <h1 class="h1 hero-title" style="text-align: center;">Popular Properties</h1>
+            <div style="display: flex;">
+              {% if featured_listings %}
+                {% for featured_listing in featured_listings %}
+                  <div class="real-estate-container">
+                    <div class="box">
+                      <div class="top">
+                        <img src="{{ featured_listing.image.url }}" alt="" title="{{ featured_listing.title }}"/>
+                        <span
+                        ><i class="fas fa-heart"></i><i class="fas fa-exchange-alt"></i
+                        ></span>
+                      </div>
+                      <div class="bottom">
+                        <h3 class="projects-title">{{ featured_listing.title }}</h3>
+                        <p class="projects-text" style="font-size: large;">
+                          <i class="fas fa-bed"></i> <strong>{{ featured_listing.bedrooms }}</strong> BEDS and <i class="fas fa-bath"></i> <strong>{{ featured_listing.bathrooms}}</strong> BATHS
+                        </p>
+                        <div class="advants">
+                          <div>
+                            <span><p class="projects-title">Realtor</p></span>
+                            <div><i class="fas fa-user"></i><span><p class="projects-text">{{ featured_listing.realtor }}</p></span></div>
+                          </div>
+                          <div>
+                            <span><p class="projects-title">City</p></span>
+                            <div><i class="fas fa-map-marker"></i><span><p class="projects-text">{{ featured_listing.city }}</p></span></div>
+                          </div>
+                          <div>
+                            <span><p class="projects-title">Home Type</p></span>
+                            <div>
+                              <i class="fas fa-vector-square"></i
+                              ><span><p class="projects-text">{{ featured_listing.hometype }}</p></span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="price">
+                          <span><p class="projects-title">Price</p></span>
+                          <span>Ksh {{ featured_listing.price }}</span>
+                        </div>
+
+                        <div class="btn-group" style="display: flex; align-items: flex-end; justify-content: flex-end;">
+                          <a href="{% url 'listings:details' listing_id=featured_listing.pk %}">
+                            <button class="btn btn-primary" style="background-color: var(--magenta); display: flex; align-items: center; justify-content: center;">
+                              More Details
+                              <ion-icon name="chevron-forward-outline"></ion-icon></ion-icon>
+                            </button>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <p class="section-text" style="color: var(--white-opacity);">No listings available</p>
+              {% endif %}
+            </div>
+
+            <h1 class="h1 hero-title" style="text-align: center; margin-top: 20px;">Properties For Sale</h1>            
+            <div style="display: flex;">
+              {% if for_sale_listings %}
+                {% for listing in for_sale_listings %}
+                  <div class="real-estate-container">
+                    <div class="box">
+                      <div class="top">
+                        <img src="{{ listing.image.url }}" alt="" />
+                        <span
+                        ><i class="fas fa-heart"></i><i class="fas fa-exchange-alt"></i
+                        ></span>
+                      </div>
+                      <div class="bottom">
+                        <h3 class="projects-title">{{ listing.title }}</h3>
+                        <p class="projects-text" style="font-size: large;">
+                          <i class="fas fa-bed"></i> <strong>{{ listing.bedrooms }}</strong> BEDS and <i class="fas fa-bath"></i> <strong>{{ listing.bathrooms}}</strong> BATHS
+                        </p>
+                        <div class="advants">
+                          <div>
+                            <span><p class="projects-title">Realtor</p></span>
+                            <div><i class="fas fa-user"></i><span><p class="projects-text">{{ listing.realtor }}</p></span></div>
+                          </div>
+                          <div>
+                            <span><p class="projects-title">City</p></span>
+                            <div><i class="fas fa-map-marker"></i><span><p class="projects-text">{{ listing.city }}</p></span></div>
+                          </div>
+                          <div>
+                            <span><p class="projects-title">Home Type</p></span>
+                            <div>
+                              <i class="fas fa-vector-square"></i
+                              ><span><p class="projects-text">{{ listing.hometype }}</p></span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="price">
+                          <span><p class="projects-title">Price</p></span>
+                          <span>Ksh {{ listing.price }}</span>
+                        </div>
+                        <div class="btn-group" style="display: flex; align-items: flex-end; justify-content: flex-end;">
+                          <a href="{% url 'listings:details' listing_id=listing.pk %}">
+                            <button class="btn btn-primary" style="background-color: var(--magenta); display: flex; align-items: center; justify-content: center;">
+                              More Details
+                              <ion-icon name="chevron-forward-outline"></ion-icon></ion-icon>
+                            </button>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <p class="section-text" style="color: var(--white-opacity);">No For Sale Listings Available</p>
+              {% endif %}
+            </div>
+
+            <h1 class="h1 hero-title" style="text-align: center; margin-top: 20px;">Properties For Rent</h1>
+            <div style="display: flex;">
+              {% if for_rent_listings %}
+                {% for listing in for_rent_listings %}
+                  <div class="real-estate-container">
+                    <div class="box">
+                      <div class="top">
+                        <img src="{{ listing.image.url }}" alt="" />
+                        <span
+                        ><i class="fas fa-heart"></i><i class="fas fa-exchange-alt"></i
+                        ></span>
+                      </div>
+                      <div class="bottom">
+                        <h3 class="projects-title">{{ listing.title }}</h3>
+                        <p class="projects-text" style="font-size: large;">
+                          <i class="fas fa-bed"></i> <strong>{{ listing.bedrooms }}</strong> BEDS and <i class="fas fa-bath"></i> <strong>{{ listing.bathrooms}}</strong> BATHS
+                        </p>
+                        <div class="advants">
+                          <div>
+                            <span><p class="projects-title">Realtor</p></span>
+                            <div><i class="fas fa-user"></i><span><p class="projects-text">{{ listing.realtor }}</p></span></div>
+                          </div>
+                          <div>
+                            <span><p class="projects-title">City</p></span>
+                            <div><i class="fas fa-map-marker"></i><span><p class="projects-text">{{ listing.city }}</p></span></div>
+                          </div>
+                          <div>
+                            <span><p class="projects-title">Home Type</p></span>
+                            <div>
+                              <i class="fas fa-vector-square"></i
+                              ><span><p class="projects-text">{{ listing.hometype }}</p></span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="price">
+                          <span><p class="projects-title">Price</p></span>
+                          <span>Ksh {{ listing.price }}</span>
+                        </div>
+                        <div class="btn-group" style="display: flex; align-items: flex-end; justify-content: flex-end;">
+                          <a href="{% url 'listings:details' listing_id=listing.pk %}">
+                            <button class="btn btn-primary" style="background-color: var(--magenta); display: flex; align-items: center; justify-content: center;">
+                              More Details
+                              <ion-icon name="chevron-forward-outline"></ion-icon>
+                            </button>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <p class="section-text" style="color: var(--white-opacity);">No For Rent Listings Available</p>
+              {% endif %}
+            </div>
+
+            <div class="btn-group" style="display: flex; justify-content: center; margin-top: 20px;">
+              <a href="{% url 'listings:properties' %}" class="">
+                <button class="btn btn-primary">
+                  <span class="text" style="display: flex; justify-content: center; align-items: center; gap: 10px;">More Properties
+                  <ion-icon name="chevron-forward-outline"></ion-icon></ion-icon></span>
+                </button>
+              </a>
+            </div>            
+
+            <!--
+              - HERO
+              -->
+            <section class="hero" id="hero">
+              <div class="container">
+                <div class="hero-content">
+                  <h1 class="h1 hero-title">Find your next home and see the latest listings !</h1>
+    
+                  <p class="hero-text">
+                    The CLOUDSTORM Real Estate Solutions is the go-to for all your
+                    vital needs real-estate-wise. Our comprehensive listings helps
+                    you find the right property details for any listed property,
+                    so you can quickly connect and get the job done.
+                  </p>
+                  <div class="btn-group">
+                    <a href="{% url 'listings:properties' %}" class="">
+                      <button class="btn btn-primary">
+                        Get Started
+                        <ion-icon name="chevron-forward-outline"></ion-icon>
+                      </button>
+                    </a>
+                  </div>
+                </div>
+    
+                <figure class="hero-banner" style="margin-top: 50px;">
+                  <img
+                    loading="lazy"
+                    src="{% static 'images/hero-banner.png' %}"
+                    alt="Hero image"
+                  />
+                </figure>
+              </div>
+            </section>
+          </section>
+
+          <!--
+          - ABOUT
+            -->
+          <section class="about" id="about">
+            <div class="container">
+              <div class="about-content">
+                <div class="about-icon">
+                  <ion-icon name="cube"></ion-icon>
+                </div>
+  
+                <h2 class="h2 about-title">Why Choose Us ?</h2>
+  
+                <p class="about-text">
+                  We provide the technology, software and automation tools that you
+                  need to better manage your time, get the perfect property, so you can take control of your time and
+                  be more successful.
+                </p>
+              </div>
+  
+              <ul class="about-list">
+                <li>
+                  <div class="about-card">
+                    <div class="card-icon">
+                      <ion-icon name="thumbs-up"></ion-icon>
+                    </div>
+  
+                    <h3 class="h3 card-title">Easy To Use</h3>
+  
+                    <p class="card-text">
+                      This system is very easy to use and navigate. It is
+                      organized in a logical manner, with property details comprehensively listed in
+                      alphabetical order along with relevant details that you may need to know about.
+                    </p>
+                  </div>
+                </li>
+  
+                <li>
+                  <div class="about-card">
+                    <div class="card-icon">
+                      <ion-icon name="trending-up"></ion-icon>
+                    </div>
+  
+                    <h3 class="h3 card-title">Faster Search Speeds</h3>
+  
+                    <p class="card-text">
+                      Need to find someone as soon as possible? Don't worry, we
+                      got you covered. Our system is super fast to suit all
+                      your needs quickly. You're just a click away from making it
+                      happen.
+                    </p>
+                  </div>
+                </li>
+  
+                <li>
+                  <div class="about-card">
+                    <div class="card-icon">
+                      <ion-icon name="shield-checkmark"></ion-icon>
+                    </div>
+  
+                    <h3 class="h3 card-title">Security Assurance</h3>
+  
+                    <p class="card-text">
+                      This website is safe and secure because we value our users'
+                      safety while surfing this site. All confidential and
+                      personal information are kept secure. Check out the Privacy
+                      Policy for more information.
+                    </p>
+                  </div>
+                </li>
+  
+                <li>
+                  <div class="about-card">
+                    <div class="card-icon">
+                      <ion-icon name="server"></ion-icon>
+                    </div>
+  
+                    <h3 class="h3 card-title">Data Privacy</h3>
+  
+                    <p class="card-text">
+                      Privacy is a fundamental human right. It's also one of our
+                      core values. Which is why we design our web services to
+                      protect it. That's the kind of innovation we believe in. This allows our users to trust 
+                      that they are safe conducting their businesses here.
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>          
+        </div>
+      </article>
+    </main>
+
+    <!--
+      - custom js link
+      -->
+    <script src="{% static 'js/script.js' %}"></script>
+
+    <!--
+      - ionicon link
+      -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
+    ></script>
+
+    <!-- 
+    - jQuery and Nice Select links
+    -->
+    <script src="/static/jquery/js/jquery.js"></script>
+    <script src="/static/jquery/js/jquery.nice-select.js"></script>
+    <script>
+      $(document).ready(function() {
+        $('select').niceSelect();
+      });
+    </script>
+    <script>
+      // Get the messages element
+      const messagesElement = document.querySelector('.messages');
+  
+      // Function to hide the messages element
+      function hideMessages() {
+          messagesElement.classList.add('hidden');
+      }
+  
+      // Hide the messages element after 8 seconds
+      setTimeout(hideMessages, 8000);
+    </script>
+  </body>
+</html>

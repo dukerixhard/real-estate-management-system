@@ -1,0 +1,345 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- 
+    - favicon
+    -->
+    <link rel="icon" href="{% static 'images/favicon_io/favicon.ico'%}" sizes="32x32"/>
+
+    <!-- 
+    - google font link
+    -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,700,1,200" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+    <!-- ===== CSS ===== -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+
+    <!-- =====jQuery ===== -->
+    <link rel="stylesheet" href="{% static 'jquery/css/nice-select.css' %}" />
+
+    <!-- ===== JavaScript ===== -->
+    <link rel="stylesheet" href="{% static 'js/script.js' %}" />
+
+    
+    <!-- Link Swiper's CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+      
+    <!--font awesome cdn link @cdnjs-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+
+
+    <title>CLOUDSTORM Listings</title>
+    <style>
+      .material-symbols-rounded {
+        font-variation-settings:
+        'FILL' 1,
+        'wght' 700,
+        'GRAD' 200,
+        'opsz' 48
+      }
+
+      body {
+        background-image: url("{% static 'images/img1.webp' %}");
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+      }
+
+      .navbartwo {
+        margin-top: 70px;
+        margin-left: 20px;
+        margin-right: 20px;
+        background: var(--magenta);
+        border: 1px solid hsla(0, 0%, 65%, 0.158);
+        border-radius: 10px;
+      }
+  </style>
+  </head>
+  <body>
+    <header class="header" data-header>
+      <div class="container">
+        <a href="{% url 'listings:home' %}" class="logo">
+          <img
+            src="{% static 'images/stormcloud.png' %}"
+            alt="CLOUDSTORM Logo"
+            style="width: 30%";
+          />
+        </a>
+
+        <button class="menu-toggle-btn" data-nav-toggle-btn>
+          <ion-icon name="menu-outline"></ion-icon>
+        </button>
+
+        <nav class="navbar">
+          <div class="search-container">
+            <form method="GET" action="{% url 'listings:search' %}">
+              <div class="inner-form">
+                <div class="input-field second-wrap">
+                  <div class="input-select">
+                    <select class="select-field" name="category">
+                      <option value="" selected disabled>CATEGORY</option>
+                      <option value="FOR_SALE">For Sale</option>
+                      <option value="FOR_RENT">For Rent</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <div class="input-field first-wrap">
+                  <div class="relative">
+                    <input class="search-field" type="text" name="query" placeholder="Search by location or point of interest" required/>
+                    <button class="search-btn btn-primary" type="submit"><ion-icon name="search-sharp"></ion-icon></button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="header-actions">
+            <ul>
+              <li>
+                <a href="{% url 'dashboard' %}" class="navbar-link">
+                  <span><strong>User Dashboard</strong
+                  ></span><ion-icon name="open-outline"></ion-icon>
+                </a>
+              </li>
+            </ul>
+            
+            <div class="btn-group">
+              {% if user.is_authenticated %}
+                <a href="{% url 'logout' %}" class="">
+                  <button class="btn btn-primary">
+                    <span class="text">LOG OUT</span>
+                    <ion-icon name="log-in-outline"></ion-icon>
+                  </button>
+                </a>
+              {% else %}
+                <a href="{% url 'login' %}" class="">
+                  <button class="btn btn-primary">
+                    <span class="text">LOG IN</span>
+                    <ion-icon name="log-in-outline"></ion-icon>
+                  </button>
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+    
+    <main class="content">
+        <article>
+            {% block messages %}
+            {% if messages %}
+            <section class="about">
+            <ul class="messages">
+                {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                {% endfor %}
+            </ul>
+            </section>
+            {% endif %}
+            {% endblock %}
+
+            <div class="navbartwo">
+                <section class="projects" id="projects" style="background-color: transparent; margin: 10px;">
+                    <h1 class="h1 hero-title" style="text-align: center;">Property Details</h1>
+                    <div class="property__container">
+                        <div class="listingcont">
+                            {% if listing.image %}
+                                <div class="projects-banner">
+                                    <img src="{{ listing.image.url }}" alt="" class="imglisting" style="height: 450px;">
+                                    </a>
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Fields -->
+                        <div class="property__fields">
+                            <ul class="list-group list-group-flush">
+                                <li>
+                                    <p class="projects-text"><i class="fas fa-home"></i> {{ listing.description }}</p>
+                                </li>
+                                
+                                <li class="list">
+                                    <p class="projects-text"><i class="fas fa-money-bill-alt"></i> SALE TYPE:
+                                    - {{ listing.saletype }}</p>
+                                </li>
+                                
+                                <li class="list">
+                                    <p class="projects-text"><i class="fas fa-money-bill-alt"></i> HOME TYPE:
+                                    - {{ listing.hometype }}</p>
+                                </li>
+                                                                
+                                <li class="list">
+                                    <p class="projects-text"><i class="fas fa-bed"></i> BEDROOMS:
+                                    - {{ listing.bedrooms }} BEDROOMS</p>
+                                </li>
+                                
+                                <li class="list">
+                                    <p class="projects-text"><i class="fas fa-bath"></i> BATHROOMS:
+                                    - {{ listing.bathrooms }} BATHROOMS</p>
+                                </li>
+                                
+                                <li class="list">
+                                    <p class="projects-text"><i class="fas fa-th-large"></i> ACRES:
+                                    - {{ listing.acre }} ACRES</p>
+                                </li>
+                                                                
+                                <li class="list">
+                                    <p class="projects-text"><i class="fas fa-user"></i> REALTOR:
+                                    - {{ listing.realtor }}</p>
+                                </li>
+
+                                <br />
+
+                                <li class="list">
+                                    <p class="projects-text"><i class="fas fa-calendar"></i> LISTING DATE:
+                                    - {{ listing.list_date }}</p>
+                                </li>
+
+                                <li class="list">
+                                    <p class="projects-text"><i class="fas fa-money-bill-alt"></i> ASKING PRICE:
+                                    - Ksh <strong style="font-size: larger;">{{ listing.price }}</strong> ONLY</p>
+                                </li>
+
+                                <div style="display: flex; gap: 40px">
+                                  <li class="list">
+                                    <a href="{% url 'listings:buyproperty' listing_id=listing.pk %}">
+                                      <button type="submit" value="Send" class="btn btn-primary" style="display: flex; gap: 10px;">
+                                        <span>Buy Property</span>
+    
+                                        <ion-icon name="chevron-forward-outline"></ion-icon>
+                                      </button>
+                                    </a>
+                                  </li>
+
+                                  <li class="list">
+                                    <a href="{% url 'listings:sendoffer' listing_id=listing.pk %}">
+                                      <button type="submit" value="Send" class="btn btn-primary" style="display: flex; gap: 10px;">
+                                        <span>Make an Offer</span>
+    
+                                        <ion-icon name="chevron-forward-outline"></ion-icon>
+                                      </button>
+                                    </a>
+                                  </li>
+                                </div>
+                            </ul>
+                        </div>
+                    </div>
+    
+                    <div class="search-container">
+                        <section class="contact">
+                            <h2 class="h2 section-title">Make An Inquiry</h2>
+
+                            <form class="contact-form" action="{% url 'listings:inquiry' listing_id=listing.id %}" method="POST">
+                                <div class="wrapper-flex">
+                                    {% csrf_token %}
+                                    {% if user.is_authenticated %}
+                                        <input type="hidden" name="user_id" value="{{ user.id }}" />
+                                    {% else %}
+                                        <input type="hidden" name="user_id" value="0" />
+                                    {% endif %}
+                                    <input type="hidden" name="realtor_email" value="{{ listing.realtor.email }}" />
+                                    <input type="hidden" name="listing_id" value="{{ listing.id }}" />
+                                    <div class="input-wrapper" style="display: flex; justify-content: center; align-items: center; gap: 10px;">
+                                        <label for="property_name">Property:</label>
+
+                                        <input type="text" name="listing" id="listing" value="{{ listing.title }}" class="input-field" />
+
+                                        <label for="name">Name:</label>
+
+                                        <input type="text" name="name" id="name" {% if user.is_authenticated %} value="{{ user.username }}" {% endif %} required placeholder="Enter Your Name" class="input-field" />
+                                    </div>
+    
+                                    <div class="input-wrapper">
+                                        <label for="email">Email:</label>
+
+                                        <input type="email" name="email" id="email" {% if user.is_authenticated %} value="{{ user.email }}" {% endif %} required placeholder="Enter Your Email" class="input-field" />
+                                    </div>
+    
+                                    <div class="input-wrapper">
+                                        <label for="phone">Phone Number:</label>
+
+                                        <input type="number" name="mobile" id="mobile" placeholder="Enter Your Phone" class="input-field" />
+                                    </div>
+
+                                    <div class="input-wrapper">
+                                        <label for="message">Message:</label>
+
+                                        <textarea name="message" id="message" required placeholder="Type Your Message" class="input-field"></textarea>
+                                    </div>
+                                        
+                                    <button type="submit" value="Send" class="btn btn-primary">
+                                        <span>Send Message</span>
+
+                                        <ion-icon name="paper-plane-outline"></ion-icon>
+                                    </button>
+                                </div>
+                            </form>
+                        </section>
+                    </div>                    
+                </section>
+            </div>
+        </article>      
+    </main>
+
+    <!-- 
+    - custom js link
+    -->
+    <script src="{% static 'js/script.js' %}"></script>
+
+    <!--
+      - swiper link
+      -->
+      <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"></script>
+
+    <!-- 
+    - ionicon link
+    -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
+    ></script>
+
+    <!-- 
+    - jQuery and Nice Select links
+    -->
+    <script src="{% static 'jquery/js/jquery.js' %}"> </script>
+    <script src="{% static 'jquery/js/jquery.nice-select.js' %}"> </script>
+    <script>
+      $(document).ready(function() {
+        $('select').niceSelect();
+      });
+    </script>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    
+    <script>
+      // Get the messages element
+      const messagesElement = document.querySelector('.messages');
+
+      // Function to hide the messages element
+      function hideMessages() {
+          messagesElement.classList.add('hidden');
+      }
+
+      // Hide the messages element after 5 seconds
+      setTimeout(hideMessages, 7000);
+    </script>
+  </body>
+</html>

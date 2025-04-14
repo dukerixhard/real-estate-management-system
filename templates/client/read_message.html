@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Message Details</title>
+</head>
+<body>
+    <h1>Message Details</h1>
+    <p><b>Subject:</b> {{ message.subject }}</p>
+    <p><b>From:</b> {{ message.sender.username }}</p>
+    <p><b>Sent:</b> {{ message.created_at|timesince }}</p>
+    <p><b>Body:</b></p>
+    <p>{{ message.body }}</p>
+
+    {% if message.reply_message %}
+        <p><b>Admin Reply:</b></p>
+        <p>{{ message.reply_message }}</p>
+    {% endif %}
+</body>
+</html>

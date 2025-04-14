@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <link rel="stylesheet" href="{% static 'css/form.css' %}" />
+    <title>CLOUDSTORM ID</title>
+
+    <!--
+    - favicon
+      -->
+    <link rel="icon" href="{% static 'images/favicon_io/favicon.ico' %}" sizes="32x32"/>
+
+    <!-- 
+    - google font link
+    -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    {% block messages %}
+    {% if messages %}
+    <section>
+      <ul class="messages">
+        {% for message in messages %}
+          <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% endblock %}
+    <section class="container">
+      <div class="login-container">
+        <div class="circle circle-one"></div>
+        <div class="form-container">
+          <img
+              src="{% static 'images/login/illustration.png' %}"
+              alt="illustration"
+              class="illustration"
+          />
+          <h1 class="opacity">SIGN UP</h1>
+                    
+          <form id="registerForm" method="POST" action="{% url 'register' %}">
+            {% csrf_token %}
+            <input type="text" id="username" name="username" placeholder="USERNAME" required />
+            <input type="email" id="email" name="email" placeholder="EMAIL" required />
+            <input type="password" id="password" name="password" placeholder="PASSWORD" required />
+            <input type="password" id="password2" name="password2" placeholder="RETYPE PASSWORD" required />
+
+            <button class="opacity" type="submit">REGISTER</button>
+          </form>
+          <div class="forget opacity">
+            <a href="{% url 'login' %}">Have an account? Sign In</a>
+          </div>
+        </div>
+      </div>
+      <div class="theme-btn-container"></div>
+    </section>
+
+    <script src="{% static 'js/form.js' %}"></script>
+
+    <!-- 
+    - ionicon link
+    -->
+    <script
+    type="module"
+    src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
+    ></script>
+    <script>
+      // Get the messages element
+      const messagesElement = document.querySelector('.messages');
+  
+      // Function to hide the messages element
+      function hideMessages() {
+          messagesElement.classList.add('hidden');
+      }
+  
+      // Hide the messages element after 5 seconds
+      setTimeout(hideMessages, 6000);
+    </script>
+  </body>
+</html>

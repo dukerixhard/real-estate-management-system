@@ -1,0 +1,224 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE-edge">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="duke RICHARDS" />
+    <meta name="description" content="Welcome to the official CLOUDSTORM Real Estate Web. Our comprehensive system helps
+    you find the right home details efficiently and effectively,
+    so you can quickly connect and get the job done." />
+    <meta property="og:title" content="CLOUDSTORM Real Estate">
+    <meta property="og:description" content="Welcome to the official CLOUDSTORM Real Estate Web. Our comprehensive system helps
+    you find the right home details efficiently and effectively,
+    so you can quickly connect and get the job done.">
+    <meta property="og:site_name" content="CLOUDSTORM REAL ESTATE Solutions">
+    <meta property="og:url" content="https://www.realcloudstorm.com/">
+    <meta name="robots" content="index, follow">
+    <meta name="GOOGLEBOT" content="index, follow">
+    <title>CLOUDSTORM - Dashboard</title>
+    <style>
+        body {
+            background-image: url("{% static 'images/homewallpaper.webp' %}");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+    </style>
+
+    <!--
+    - favicon
+    -->
+    <link rel="icon" href="{% static 'images/favicon_io/favicon.ico' %}" sizes="32x32"/>
+
+    <!--
+    - custom css link
+    -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+
+    <!-- =====jQuery ===== -->
+    <link rel="stylesheet" href="{% static 'jquery/css/nice-select.css' %}" />
+
+    <!--
+    - google font link
+    -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant&display=swap" rel="stylesheet">
+  </head>
+
+  <body>
+    <!--
+      - HEADER
+      -->
+    <header class="header" data-header>
+        <div class="container">
+          <a href="{% url 'listings:home' %}" class="logo">
+            <img
+              src="{% static 'images/stormcloud.png' %}"
+              alt="CLOUDSTORM Logo"
+              style="width: 30%";
+            />
+          </a>
+    
+          <button class="menu-toggle-btn" data-nav-toggle-btn>
+            <ion-icon name="menu-outline"></ion-icon>
+          </button>
+    
+          <nav class="navbar">
+            <h1 class="h1 hero-title"></h1>
+            <div class="header-actions">
+              <ul style="display: flex; gap: 20px;">
+                <li>
+                  <a href="{% url 'clientmessages' %}" class="navbar-link">
+                    <span>Messages</span><ion-icon size="large" name="chatbubbles-sharp"></ion-icon>
+                  </a>
+                </li>
+                <li>
+                  <a href="{% url 'message_list' %}" class="navbar-link">
+                    <span>Messages</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="{% url 'create_message' %}" class="navbar-link">
+                    <span> Send Messages</span>
+                  </a>
+                </li>
+              </ul>
+
+              <div class="btn-group">
+                {% if user.is_authenticated %}
+                  <a href="{% url 'logout' %}" class="">
+                    <button class="btn btn-primary">
+                      <span class="text">LOG OUT</span>
+                      <ion-icon name="log-in-outline"></ion-icon>
+                    </button>
+                  </a>
+                {% else %}
+                  <a href="{% url 'login' %}" class="">
+                    <button class="btn btn-primary">
+                      <span class="text">LOG IN</span>
+                      <ion-icon name="log-in-outline"></ion-icon>
+                    </button>
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          </nav>
+        </div>
+    </header>
+
+    <main class="content">
+        <article>
+            {% block messages %}
+            {% if messages %}
+            <section class="about">
+            <ul class="messages">
+                {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                {% endfor %}
+            </ul>
+            </section>
+            {% endif %}
+            {% endblock %}
+            <section class="about" style="margin-top: 50px;">
+                <section class="maindashboard">
+                    <div class="dash_container">
+                        <h1 class="h1">User Dashboard</h1>
+                        <p class="about-text" style="margin-bottom: 0;">Manage your Real Estate Account</p>
+                    </div>
+                </section>
+
+                <section class="dashboard">
+                  <div class="dashboard_container">
+                    <h2 class="h2" style="text-align: center; color: var(--white);" >Welcome - <strong>{{ user.username }}</strong></h2>
+                    {% if contacts %}
+                      <p class="about-text" style="text-align: center;">Here are the property listings that you have inquired about</p>
+                      <table>
+                        <thead>
+                          <tr>
+                            <th><p class="about-text">#</p></th>
+                            <th><p class="about-text">Your message</p></th>
+                            <th><p class="about-text">Realtor's response</p></th>
+                            <th><p class="about-text">Property</p></th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {% for contact in contacts %}
+                            <tr>
+                              <td><p class="about-text" style="text-align: center;">{{ contact.id }}</p></td>
+                              <td><p class="about-text" style="text-align: center;">{{ contact.message }}</p></td>
+                              <td><p class="about-text" style="text-align: center;">{{ contact.message_response }}</p></td>
+                              <td><p class="about-text" style="text-align: center;">{{ contact.listing }}</p></td>
+                              <td>
+                                <div class="btn-group" style="display: flex; align-items: center; justify-content: center;">
+                                  <a href="{% url 'listings:details' contact.listing_id %}">
+                                    <button class="btn btn-primary" >
+                                      Visit
+                                      <ion-icon name="chevron-forward-outline"></ion-icon></ion-icon>
+                                    </button>
+                                  </a>
+                                </div>
+                              </td>
+                            </tr>
+                          {% endfor %}
+                        </tbody>
+                      </table>
+                      {% else %}
+                      <p class="about-text" style="text-align: center;">You have not made any inquiries</p>
+                    {% endif %}
+                  </div>
+                </section>
+            </section>
+        </article>
+    </main>
+
+    <!-- 
+      - FOOTER
+      -->
+
+    <footer>
+        <div class="footer-bottom">
+            <div class="container">
+              <p class="copyright">
+                &copy; 2024 <a href="https://github.com/dukeryden">www.realcloudstorm.com</a>. | All Rights
+                Reserved. | Developed by
+                <a href="https://github.com/dukeryden">duke</a>
+              </p>
+            </div>
+          </div>
+    </footer>
+
+      <!--
+      - custom js link
+        -->
+    <script src="{% static 'js/script.js' %}"></script>
+
+    <!--
+    - ionicon link
+        -->
+    <script
+    type="module"
+    src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+    nomodule
+    src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
+    ></script>
+
+    <script>
+        // Get the messages element
+        const messagesElement = document.querySelector('.messages');
+    
+        // Function to hide the messages element
+        function hideMessages() {
+            messagesElement.classList.add('hidden');
+        }
+    
+        // Hide the messages element after 5 seconds
+        setTimeout(hideMessages, 7000);
+    </script>
+  </body>
+</html>

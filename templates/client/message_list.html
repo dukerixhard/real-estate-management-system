@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Messages</title>
+</head>
+<body>
+    <h1>My Messages</h1>
+    {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li><a href="{% url 'read_message' message.id %}">{{ message.subject }}</a> ({{ message.created_at|timesince }})</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>You don't have any messages yet.</p>
+    {% endif %}
+</body>
+</html>
